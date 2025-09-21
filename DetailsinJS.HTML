@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Error Handling Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f8f8f8;
+    }
+    h2 {
+      color: #333;
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      cursor: pointer;
+      background: #007bff;
+      color: white;
+      border: none;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .output {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    .success {
+      background: #d4edda;
+      color: #155724;
+    }
+    .error {
+      background: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Error Handling Project</h2>
+
+  <!-- Division Example -->
+  <h3>1. Division</h3>
+  <input type="number" id="num1" placeholder="Enter first number">
+  <input type="number" id="num2" placeholder="Enter second number">
+  <button onclick="divideNumbers()">Divide</button>
+  <div id="divisionOutput" class="output"></div>
+
+  <!-- Name Validation Example -->
+  <h3>2. Name Validation</h3>
+  <input type="text" id="nameInput" placeholder="Enter your name">
+  <button onclick="validateName()">Check Name</button>
+  <div id="nameOutput" class="output"></div>
+
+  <!-- Async Example -->
+  <h3>3. Load Student Data (Async/Await)</h3>
+  <button onclick="showStudentData(true)">Load Success</button>
+  <button onclick="showStudentData(false)">Load Fail</button>
+  <div id="studentOutput" class="output"></div>
+
+  <script>
+    // 1. Division with error handling
+    function divideNumbers() {
+      const num1 = document.getElementById("num1").value;
+      const num2 = document.getElementById("num2").value;
+      const output = document.getElementById("divisionOutput");
+
+      try {
+        if (num1 === "" || num2 === "") {
+          throw new Error("Both numbers are required!");
+        }
+        if (Number(num2) === 0) {
+          throw new Error("Cannot divide by zero!");
+        }
+        let result = Number(num1) / Number(num2);
+        output.textContent = "Result: " + result;
+        output.className = "output success";
+      } catch (error) {
+        output.textContent = error.message;
+        output.className = "output error";
+      } finally {
+        console.log("Division attempted.");
+      }
+    }
+
+    // 2. Name validation
+    function validateName() {
+      const name = document.getElementById("nameInput").value;
+      const output = document.getElementById("nameOutput");
+
+      try {
+        if (!name) {
+          throw new Error("Name cannot be empty!");
+        }
+        if (name.length < 3) {
+          throw new Error("Name must be at least 3 characters long.");
+        }
+        output.textContent = "Valid name: " + name;
+        output.className = "output success";
+      } catch (error) {
+        output.textContent = error.message;
+        output.className = "output error";
+      }
+    }
+
+    // 3. Async/Await example
+    function fetchStudentData(success = true) {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          if (success) {
+            resolve("Student data loaded successfully!");
+          } else {
+            reject(new Error("Failed to load student data"));
+          }
+        }, 1500);
+      });
+    }
+
+    async function showStudentData(success) {
+      const output = document.getElementById("studentOutput");
+
+      try {
+        const data = await fetchStudentData(success);
+        output.textContent = data;
+        output.className = "output success";
+      } catch (error) {
+        output.textContent = error.message;
+        output.className = "output error";
+      } finally {
+        console.log("Finished loading student data.");
+      }
+    }
+  </script>
+
+</body>
+</html>
